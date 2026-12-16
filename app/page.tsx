@@ -1,5 +1,5 @@
-import { StoryApp } from '@/components/story/story-app'
+import { AnvurmDeck } from '@/components/anvurm-deck'
 
 export default function Page() {
-  return <StoryApp />
+  return <AnvurmDeck />
 }

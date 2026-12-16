@@ -1,0 +1,27 @@
+'use client'
+
+import Image from 'next/image'
+import { ArrowLeft, ArrowRight, CircleCheck, Command, Layers3, Radio } from 'lucide-react'
+import { useState } from 'react'
+
+const slides = [
+  { eyebrow: 'ANVURM · ÁLLAPOTKÖZPONT', title: 'Minden rendben.', body: 'A működés látható. A csapat elérhető. A döntéshez szükséges kép egyetlen képernyőn él.', image: '/concepts/status-center.png', accent: 'cyan' },
+  { eyebrow: 'ANVURM · KÉSZENLÉTI NÉZET', title: 'A rendszer figyel.', body: 'Egyetlen erős állapotjelzés, ami akkor is érthető marad, amikor minden más bizonytalanná válik.', image: '/concepts/mobile-readiness.png', accent: 'amber' },
+  { eyebrow: 'ANVURM · OPERATÍV KÖZPONT', title: 'Tudjuk, mi a következő lépés.', body: 'Csapatok, események, kockázatok és tartaléktervek egy közös műveleti térképen.', image: '/concepts/operations-map.png', accent: 'blue' },
+]
+
+export function AnvurmDeck() {
+  const [index, setIndex] = useState(0)
+  const slide = slides[index]
+  const move = (delta: number) => setIndex((index + delta + slides.length) % slides.length)
+  return (
+    <main className="relative min-h-dvh overflow-hidden bg-[#03080b] text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(0,229,255,.16),transparent_35%),radial-gradient(circle_at_15%_85%,rgba(255,172,54,.1),transparent_30%)]" aria-hidden="true" />
+      <header className="relative z-10 flex items-center justify-between px-6 py-6 sm:px-10"><div className="flex items-center gap-3"><div className="flex size-10 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-200 ring-1 ring-cyan-300/35"><Command className="size-5" /></div><span className="font-display text-lg font-semibold tracking-[.2em]">ANVURM</span></div><div className="flex items-center gap-2 text-xs uppercase tracking-[.2em] text-white/45"><Radio className="size-3 text-emerald-300" /> Élő prototípus</div></header>
+      <section className="relative z-10 mx-auto grid min-h-[calc(100dvh-104px)] max-w-[1500px] items-center gap-8 px-6 pb-10 sm:px-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-14">
+        <div className="order-2 max-w-xl lg:order-1"><p className="mb-5 text-xs font-semibold tracking-[.28em] text-cyan-200/75">{slide.eyebrow}</p><h1 className="font-display text-5xl font-semibold leading-[.95] tracking-tight text-balance sm:text-7xl">{slide.title}</h1><p className="mt-7 max-w-md text-lg leading-relaxed text-white/60 sm:text-xl">{slide.body}</p><div className="mt-9 flex flex-wrap items-center gap-3"><button onClick={() => move(-1)} aria-label="Előző slide" className="flex size-12 items-center justify-center rounded-full bg-white/5 ring-1 ring-white/15 transition hover:bg-white/10"><ArrowLeft className="size-5" /></button><button onClick={() => move(1)} aria-label="Következő slide" className="flex size-12 items-center justify-center rounded-full bg-cyan-300 text-[#031014] shadow-[0_0_2rem_rgba(34,211,238,.35)] transition hover:scale-105"><ArrowRight className="size-5" /></button><span className="ml-2 text-sm text-white/45">{String(index + 1).padStart(2, '0')} / 03</span></div><div className="mt-10 flex gap-2">{slides.map((item, i) => <button key={item.eyebrow} onClick={() => setIndex(i)} aria-label={`Slide ${i + 1}`} className={`h-1 rounded-full transition-all ${i === index ? 'w-16 bg-cyan-300' : 'w-8 bg-white/20 hover:bg-white/40'}`} />)}</div><div className="mt-12 flex flex-wrap gap-5 text-sm text-white/45"><span className="flex items-center gap-2"><CircleCheck className="size-4 text-emerald-300" /> 6 / 6 elérhető</span><span className="flex items-center gap-2"><Layers3 className="size-4 text-cyan-200" /> egy közös műveleti kép</span></div></div>
+        <div className="order-1 lg:order-2"><div className="relative aspect-[1.45] overflow-hidden rounded-[2rem] bg-[#071419] shadow-[0_2rem_6rem_rgba(0,0,0,.5)] ring-1 ring-cyan-200/20"><Image key={slide.image} src={slide.image} alt="ANVURM képernyőterv" fill priority sizes="(max-width: 1024px) 100vw, 65vw" className="object-cover object-top transition-all duration-700" /><div className="absolute inset-0 bg-linear-to-t from-[#03080b]/45 via-transparent to-transparent" /></div></div>
+      </section>
+    </main>
+  )
+}
