@@ -2,13 +2,14 @@
 
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, CircleCheck, Command, Layers3, Radio, ShieldCheck, Smartphone, WifiOff, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type Slide = {
   eyebrow: string
   title: string
   body: string
   narration?: string
+  audio?: string
   image: string
   accent: 'amber' | 'blue' | 'cyan'
   channel: string
@@ -16,7 +17,7 @@ type Slide = {
 
 const slides: Slide[] = [
   { eyebrow: 'ANVURM · A PILLANAT', title: 'A hálózat eltűnt.', body: 'A bizonytalanság első perceiben nem több információ kell. Egy közös, hiteles helyzetkép kell.', image: '/images/scenario-blackout.png', accent: 'amber', channel: 'GSM OFFLINE' },
-  { eyebrow: 'ANVURM · FÜGGETLEN MŰKÖDÉS', title: 'A GSM kieshet. A kapcsolat nem.', body: 'IoT Havária Mobil · más rendszer, más megoldás.', narration: 'Amikor a GSM és az internet nem működik, akkor is van esélyed a működő telefonra. Más rendszer, más megoldások. Áj-ó-té Havária Mobil.', image: '/concepts/mobile-readiness.png', accent: 'cyan', channel: 'ANVURM CHANNEL · ALWAYS ON' },
+  { eyebrow: 'ANVURM · FÜGGETLEN MŰKÖDÉS', title: 'A GSM kieshet. A kapcsolat nem.', body: 'IoT Havária Mobil · más rendszer, más megoldás.', narration: 'Amikor a GSM és az internet nem működik, akkor is van esélyed a működő telefonra. Más rendszer, más megoldások. Áj-ó-té Havária Mobil.', audio: '/audio/gsm-independent-hu.mp3', image: '/concepts/mobile-readiness.png', accent: 'cyan', channel: 'ANVURM CHANNEL · ALWAYS ON' },
   { eyebrow: 'ANVURM · KRITIKUS ÁLLAPOT', title: '12 emberből 5 nem elérhető.', body: 'A rendszer összegyűjti az utolsó ismert státuszokat, kijelöli a felelőst, és elindítja a következő lépést.', image: '/images/scenario-border.png', accent: 'amber', channel: 'ANVURM CHANNEL · ONLINE' },
   { eyebrow: 'ANVURM · ÁLLAPOTKÖZPONT', title: 'Minden rendben.', body: 'A működés látható. A csapat elérhető. A döntéshez szükséges kép egyetlen képernyőn él.', image: '/concepts/status-center.png', accent: 'cyan', channel: 'ANVURM CHANNEL · ONLINE' },
   { eyebrow: 'ANVURM · KÉSZENLÉTI NÉZET', title: 'A rendszer figyel.', body: 'Egyetlen erős állapotjelzés, ami akkor is érthető marad, amikor minden más bizonytalanná válik.', image: '/concepts/mobile-readiness.png', accent: 'amber', channel: 'ANVURM CHANNEL · ONLINE' },
@@ -28,27 +29,19 @@ const slides: Slide[] = [
 export function AnvurmDeck() {
   const [index, setIndex] = useState(0)
   const slide = slides[index]
+  const audioRef = useRef<HTMLAudioElement | null>(null)
   const move = (delta: number) => setIndex((index + delta + slides.length) % slides.length)
   useEffect(() => {
-    if (!slide.narration || typeof window === 'undefined' || !('speechSynthesis' in window)) return
-    window.speechSynthesis.cancel()
-    const speakNow = () => {
-      window.speechSynthesis.cancel()
-      const utterance = new SpeechSynthesisUtterance(slide.narration)
-      utterance.lang = 'hu-HU'
-      utterance.rate = 0.88
-      utterance.pitch = 0.92
-      const voice = window.speechSynthesis.getVoices().find((item) => item.name.toLowerCase().includes('szabolcs')) ?? window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith('hu'))
-      if (voice) utterance.voice = voice
-      window.speechSynthesis.speak(utterance)
-    }
-    if (window.speechSynthesis.getVoices().length) speakNow()
-    else window.speechSynthesis.onvoiceschanged = speakNow
+    audioRef.current?.pause()
+    if (!slide.audio || typeof window === 'undefined') return
+    const audio = new Audio(slide.audio)
+    audioRef.current = audio
+    void audio.play().catch(() => undefined)
     return () => {
-      window.speechSynthesis.cancel()
-      window.speechSynthesis.onvoiceschanged = null
+      audio.pause()
+      audio.currentTime = 0
     }
-  }, [slide.narration])
+  }, [slide.audio])
   return (
     <main className="relative min-h-dvh overflow-hidden bg-[#03080b] text-white">
       <div className={`absolute -right-32 top-20 size-[34rem] rounded-full blur-3xl transition-colors duration-700 ${slide.accent === 'amber' ? 'bg-amber-400/20' : slide.accent === 'blue' ? 'bg-blue-500/25' : 'bg-cyan-300/25'}`} aria-hidden="true" />
