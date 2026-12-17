@@ -11,7 +11,7 @@ export function AnvurmCommandScreen() {
       <div className="absolute inset-0 -z-10 bg-[url('/images/scenario-border.png')] bg-cover bg-center opacity-30" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-linear-to-br from-cyan-950/85 via-[#061318]/90 to-[#071b20]/95" aria-hidden="true" />
       <header className="mb-8 flex items-center justify-between gap-4">
-        <div><Eyebrow>ANVURM · Operatív nézet</Eyebrow><h2 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-5xl">A rendszer figyel.</h2></div>
+        <div><Eyebrow>Operatív nézet</Eyebrow><h2 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-5xl">A rendszer figyel.</h2></div>
         <div className="hidden items-center gap-2 rounded-full bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-300 ring-1 ring-emerald-300/30 sm:flex"><span className="size-2 animate-pulse rounded-full bg-emerald-300" /> Élő kapcsolat</div>
       </header>
       <div className="grid gap-4 lg:grid-cols-[1.25fr_0.75fr]">
