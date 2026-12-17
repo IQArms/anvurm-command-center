@@ -36,7 +36,7 @@ const slides: Slide[] = [
 
 export function AnvurmDeck() {
   const [index, setIndex] = useState(0)
-  const [brandTheme, setBrandTheme] = useState<BrandTheme>('blue')
+  const [brandTheme, setBrandTheme] = useState<BrandTheme>('red')
   const slide = slides[index]
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const move = (delta: number) => setIndex((index + delta + slides.length) % slides.length)
