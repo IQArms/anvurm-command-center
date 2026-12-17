@@ -27,7 +27,7 @@ const destinationUrl = 'https://anvurm.com/user?ref=KNOCHL'
 
 const slides: Slide[] = [
   { eyebrow: 'A PILLANAT', title: 'Ha a hálózat eltűnt…', body: 'A bizonytalanság első perceiben nem több információ kell. Egy közös, hiteles helyzetkép kell.', image: '/images/scenario-blackout.png', accent: 'amber', channel: 'GSM OFFLINE' },
-  { eyebrow: 'FÜGGETLEN MŰKÖDÉS', title: 'A GSM kieshet. A kapcsolat nem.', body: 'IoT Havária Mobil · más rendszer, más megoldás.', narration: 'Amikor a GSM és az internet nem működik, akkor is van esélyed a működő telefonra. Más rendszer, más megoldások. Áj-ó-té Havária Mobil.', audio: '/audio/gsm-independent-hu.mp3', image: '/concepts/mobile-readiness.png', accent: 'cyan', channel: 'ALWAYS ON' },
+  { eyebrow: 'FÜGGETLEN MŰKÖDÉS', title: 'A GSM kieshet. Elmegy az internet.', body: 'IoT Havária Mobil · más rendszer, más megoldás.', narration: 'Amikor a GSM és az internet nem működik, akkor is van esélyed a működő telefonra. Más rendszer, más megoldások. Áj-ó-té Havária Mobil.', audio: '/audio/gsm-independent-hu.mp3', image: '/concepts/mobile-readiness.png', accent: 'cyan', channel: 'ALWAYS ON' },
   { eyebrow: 'KRITIKUS ÁLLAPOT', title: '12 emberből 5 nem elérhető.', body: 'A rendszer összegyűjti az utolsó ismert státuszokat, kijelöli a felelőst, és elindítja a következő lépést.', image: '/images/scenario-border.png', accent: 'amber', channel: 'ONLINE' },
   { eyebrow: 'ÁLLAPOTKÖZPONT', title: 'Minden rendben.', body: 'A működés látható. A csapat elérhető. A döntéshez szükséges kép egyetlen képernyőn él.', image: '/concepts/status-center.png', accent: 'cyan', channel: 'ONLINE' },
   { eyebrow: 'KÉSZENLÉTI NÉZET', title: 'A rendszer figyel.', body: 'Egyetlen erős állapotjelzés, ami akkor is érthető marad, amikor minden más bizonytalanná válik.', image: '/concepts/mobile-readiness.png', accent: 'amber', channel: 'ONLINE' },
@@ -38,7 +38,7 @@ const slides: Slide[] = [
 
 const slidesEn: Slide[] = [
   { eyebrow: 'THE MOMENT', title: 'When the network disappears…', body: 'In the first minutes of uncertainty, you do not need more information. You need one shared, trusted picture.', image: '/images/scenario-blackout.png', accent: 'amber', channel: 'GSM OFFLINE' },
-  { eyebrow: 'INDEPENDENT OPERATION', title: 'GSM can fail. The connection does not.', body: 'IoT Emergency Mobile · a different system, a different solution.', image: '/concepts/mobile-readiness.png', accent: 'cyan', channel: 'ALWAYS ON' },
+  { eyebrow: 'INDEPENDENT OPERATION', title: 'GSM can fail. The internet can go down.', body: 'IoT Emergency Mobile · a different system, a different solution.', image: '/concepts/mobile-readiness.png', accent: 'cyan', channel: 'ALWAYS ON' },
   { eyebrow: 'CRITICAL STATUS', title: '5 of 12 people are unreachable.', body: 'The system collects the last known statuses, assigns responsibility and starts the next step.', image: '/images/scenario-border.png', accent: 'amber', channel: 'ONLINE' },
   { eyebrow: 'STATUS CENTRE', title: 'Everything is fine.', body: 'Operations are visible. The team is reachable. The picture needed for a decision lives on one screen.', image: '/concepts/status-center.png', accent: 'cyan', channel: 'ONLINE' },
   { eyebrow: 'READINESS VIEW', title: 'The system is watching.', body: 'One strong status signal that remains understandable when everything else becomes uncertain.', image: '/concepts/mobile-readiness.png', accent: 'amber', channel: 'ONLINE' },
