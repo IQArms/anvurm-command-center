@@ -33,7 +33,7 @@ const slides: Slide[] = [
   { eyebrow: 'KÉSZENLÉTI NÉZET', title: 'A rendszer készen áll.', body: 'Egyetlen erős állapotjelzés, ami akkor is érthető marad, amikor minden más bizonytalanná válik.', image: '/concepts/mobile-readiness.png', accent: 'amber', channel: 'ONLINE' },
   { eyebrow: 'VEZETŐI DÖNTÉS', title: 'Most nem találgatunk.', body: 'A vezető látja a kockázatot, a csapatok helyzetét és a tartalék tervet — egyetlen döntést kell meghoznia.', image: '/images/scenario-remote.png', accent: 'blue', channel: 'ONLINE' },
   { eyebrow: 'VILÁGRENDSZER', title: 'Egy hálózat. Bárhol.', body: 'Szerverek, rádiók, csapatok és állapotok egyetlen élő világtérképen.', narration: 'Egyetlen élő világrendszerben kapcsoljuk össze a szervereket, a rádiókat és a csapatokat. Bárhol vagyunk, látjuk, mi működik, ki elérhető, és mi a következő lépés.', image: '/concepts/world-network.png', accent: 'blue', channel: 'GLOBAL ONLINE' },
-  { eyebrow: 'HELYREÁLLÁS', title: 'A kapcsolat visszatért.', body: 'Nem csak újra működünk. Tudjuk, mi történt, ki van biztonságban, és hogyan folytatjuk kontrolláltan.', image: '/images/scenario-flood.png', accent: 'cyan', channel: 'ONLINE' },
+  { eyebrow: 'HELYREÁLLÁS', title: 'A kapcsolat visszatért.', body: 'Nem csak újra működünk. Tudjuk, mi történt, ki van biztonságban, és hogyan folytatjuk kontrolláltan.', narration: 'A kapcsolat visszatért. Nem csak újra működünk. Tudjuk, mi történt, ki van biztonságban, és hogyan folytatjuk kontrolláltan.', audio: '/audio/restored-hu.mp3', image: '/images/scenario-flood.png', accent: 'cyan', channel: 'ONLINE' },
 ]
 
 const slidesEn: Slide[] = [
