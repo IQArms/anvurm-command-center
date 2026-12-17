@@ -10,7 +10,7 @@ const interTight = Inter_Tight({
 })
 
 export const metadata: Metadata = {
-  title: 'When the Network Disappears · Amikor eltűnik a hálózat',
+  title: 'Ha a hálózat eltűnt… · When the network disappears…',
   description:
     'A three-minute interactive story about what happens to people when communication suddenly stops working.',
   generator: 'v0.app',
