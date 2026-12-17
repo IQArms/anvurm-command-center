@@ -26,7 +26,7 @@ const brandLogos: Record<BrandTheme, string> = {
 const destinationUrl = 'https://anvurm.com/user?ref=KNOCHL'
 
 const slides: Slide[] = [
-  { eyebrow: 'A PILLANAT', title: 'Ha a hálózat eltűnt…', body: 'A bizonytalanság első perceiben nem több információ kell. Egy közös, hiteles helyzetkép kell.', image: '/images/scenario-blackout.png', accent: 'amber', channel: 'GSM OFFLINE' },
+  { eyebrow: 'A PILLANAT', title: 'Ha a hálózat eltűnt…', body: 'A bizonytalanság első perceiben nem több információ kell. Egy közös, hiteles helyzetkép kell.', narration: 'Ha a hálózat eltűnt, a bizonytalanság első perceiben nem több információ kell. Egy közös, hiteles helyzetkép kell.', audio: '/audio/opening-hu.mp3', image: '/images/scenario-blackout.png', accent: 'amber', channel: 'GSM OFFLINE' },
   { eyebrow: 'FÜGGETLEN MŰKÖDÉS', title: 'A GSM kieshet. Elmegy az internet.', body: 'IoT Havária Mobil · más rendszer, más megoldás.', narration: 'Amikor a GSM és az internet nem működik, akkor is van esélyed a működő telefonra. Más rendszer, más megoldások. Áj-ó-té Havária Mobil.', audio: '/audio/gsm-independent-hu.mp3', image: '/concepts/mobile-readiness.png', accent: 'cyan', channel: 'ALWAYS ON' },
   { eyebrow: 'KRITIKUS ÁLLAPOT', title: '12 emberből 5 nem elérhető.', body: 'A rendszer összegyűjti az utolsó ismert státuszokat, kijelöli a felelőst, és elindítja a következő lépést.', image: '/images/scenario-border.png', accent: 'amber', channel: 'ONLINE' },
   { eyebrow: 'ÁLLAPOTKÖZPONT', title: 'Minden rendben.', body: 'A működés látható. A csapat elérhető. A döntéshez szükséges kép egyetlen képernyőn él.', image: '/concepts/status-center.png', accent: 'cyan', channel: 'ONLINE' },
