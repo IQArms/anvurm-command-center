@@ -185,7 +185,7 @@ export const hu: Dictionary = {
     title: 'Kapcsolat akkor is, amikor nincs hálózat',
     phoneLabel: 'Okostelefon',
     phoneStatus: ['Nincs szolgáltatás', 'Nincs internet', 'Nincs térerő'],
-    deviceLabel: 'Havária Mobil',
+    deviceLabel: 'Powersec Global Communikations',
     deviceMessages: ['Csapat elérhető', 'Üzenet elküldve', 'Kapcsolat aktív'],
     deviceTeam: 'Terepi csapat',
     conventional: 'Hagyományos hálózat',

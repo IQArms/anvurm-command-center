@@ -183,7 +183,7 @@ export const en = {
     title: 'Communication Beyond Coverage',
     phoneLabel: 'Smartphone',
     phoneStatus: ['No Service', 'No Internet', 'Signal unavailable'],
-    deviceLabel: 'Havária Mobil',
+    deviceLabel: 'Powersec Global Communikations',
     deviceMessages: ['Team Available', 'Message Delivered', 'Connection Active'],
     deviceTeam: 'Field team',
     conventional: 'Conventional Network',
