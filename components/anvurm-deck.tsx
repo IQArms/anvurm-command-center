@@ -19,8 +19,8 @@ type BrandTheme = 'blue' | 'gold' | 'red'
 
 const brandLogos: Record<BrandTheme, string> = {
   blue: '/branding/powersec-global-communications-logo.png',
-  gold: '/branding/powersec-black-gold-logo.png',
-  red: '/branding/powersec-black-red-logo.png',
+  gold: '/branding/powersec-black-gold-shadow-logo.png',
+  red: '/branding/powersec-black-red-shadow-logo.png',
 }
 
 const slides: Slide[] = [
